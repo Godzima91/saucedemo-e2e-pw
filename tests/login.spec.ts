@@ -2,6 +2,9 @@ import { test, expect } from '../fixtures';
 import { LoginPage } from '../pages/LoginPage';
 import { LOGIN_ERRORS, PASSWORD, USERS, VALID_USERS } from '../test-data/users';
 
+// Login tests need a fresh, logged-out browser state
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test.describe('Login page', () => {
   test.describe('UI', () => {
     test('shows login form elements', async ({ loginPage, page }) => {
