@@ -1,0 +1,29 @@
+{
+  "name": "saucedemo-e2e-pw",
+  "version": "1.0.0",
+  "description": "E2E tests for saucedemo.com: Playwright + TypeScript, Page Object Model, fixtures, GitHub Actions CI, HTML reports",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Godzima91/saucedemo-e2e-pw.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Godzima91/saucedemo-e2e-pw/issues"
+  },
+  "homepage": "https://github.com/Godzima91/saucedemo-e2e-pw#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
