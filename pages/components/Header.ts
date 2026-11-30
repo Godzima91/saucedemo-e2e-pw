@@ -47,7 +47,16 @@ export class Header {
     }
   }
 
+  /**
+   * Known site bug: ~0.7s after page load the menu library sets the `hidden`
+   * attribute on the closed panel via a delayed timer. If the menu is opened before
+   * that timer fires, the timer then hides the *open* panel and the menu gets stuck
+   * (aria-hidden="false" but display:none) until a reload. A real user clicking the
+   * burger right after load hits the same bug. Wait for the closed menu to settle
+   * (`hidden` set) before clicking.
+   */
   async openMenu() {
+    await expect(this.menuPanel).toHaveAttribute('hidden');
     await this.menuButton.click();
     await this.expectMenuOpen();
   }
@@ -61,10 +70,6 @@ export class Header {
    * aria-hidden flips to "false" as soon as the 0.5s slide-in starts; acting on the
    * menu before the animation ends is flaky (e.g. Escape is ignored in WebKit).
    * The panel is fully open when its computed transform is back to "none".
-   *
-   * Known site issue (Firefox/WebKit, under heavy parallel load, a few % of runs):
-   * the menu can get stuck with aria-hidden="false" while the panel stays
-   * display:none, so this assertion fails. CI retries absorb it.
    */
   async expectMenuOpen() {
     await expect(this.menuPanel).toHaveAttribute('aria-hidden', 'false');
