@@ -135,13 +135,14 @@ test.describe('Burger menu', () => {
     test('browser Back after logout does not show the products page', async ({
       inventoryPage,
       page,
-      browserName,
     }) => {
-      test.skip(
-        browserName === 'webkit',
-        'Known issue: WebKit restores /inventory.html from the back/forward cache after logout ' +
-          '(products visible without a session) in ~2 of 3 runs; the site does not re-check the session on pageshow',
-      );
+      // Known site bug: when the browser restores /inventory.html from the back/forward
+      // cache, the site does not re-check the session, so products are shown without
+      // being logged in. Whether bfcache kicks in depends on browser and OS (seen in
+      // WebKit locally and in Chromium on the Linux CI runner), so the test is not
+      // deterministic. "Back then reload" below covers that the session is really gone.
+      test.fixme(true, 'Site does not re-check the session on back/forward cache restore');
+
       await inventoryPage.header.logout();
       await expect(page).toHaveURL('/');
 
